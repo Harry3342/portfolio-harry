@@ -1,5 +1,5 @@
-import reactHooksCover from '../images/composed (1).jpg';
-import tailwindCover from '../images/composed.jpg';
+import reactHooksCover from '../images/composed.jpg';
+import tailwindCover from '../images/composed (1).jpg';
 import whackAMoleImg from '../images/whack a mole.webp';
 
 export const projectsData = [
