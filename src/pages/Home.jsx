@@ -1,299 +1,461 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Github, Linkedin, Dribbble, ChevronLeft, ChevronRight } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Dribbble,
+  ExternalLink,
+  Github,
+  Layers,
+  Linkedin,
+  Mail,
+  Monitor,
+  PenTool,
+  Smartphone,
+} from 'lucide-react';
+import { blogData } from '../data/sampleData';
 
-// 1. Import your project images here just like you did with the logo
-
-import project1Img from '../images/desktop-ui-showcase.webp'; 
-import project2Img from '../images/task management.webp';
-import project3Img from '../images/Weather Dashboard.webp';
-import whackAMoleImg from '../images/whack a mole.webp';
 import profileImg from '../images/harry.webp';
+import banking1Img from '../images/banking (1).webp';
+import desktopUIImg from '../images/desktop-ui-showcase.webp';
+import taskManagerImg from '../images/task management.webp';
+import rpsDesignSystemImg from '../images/rps_design_system.webp';
 
-const rockPaperScissorsImg = 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80';
+const HIGHLIGHTS = [
+  { value: '5+ yrs', label: 'Web & Mobile Engineering' },
+  { value: '50+', label: 'Projects Completed' },
+  { value: '30+', label: 'Happy Clients' },
+  { value: '3', label: 'Disciplines · Code, UI/UX, Brand' },
+];
 
-// 2. Assign the imported variables to the image property
-const featuredProjects = [
+const SHOWCASE_PROJECTS = [
   {
-    id: 1,
-    title: 'E-Commerce Platform',
-    description: 'A full-stack e-commerce solution with user authentication, payment processing, and an admin dashboard.',
-    tech: ['React', 'Node.js', 'MongoDB'],
-    image: project1Img,
-    demo: 'https://retro-tech-mart-f63fav77j-harry-47a4.vercel.app/',
-  },
-  {
-    id: 2,
-    title: 'Task Management App',
-    description: 'A real-time collaborative task manager with Kanban boards and team chat features.',
-    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Firebase'],
-    image: project2Img,
-    demo: 'https://task-manager-app-two-delta.vercel.app/',
-  },
-  {
-    id: 3,
-    title: 'Weather Dashboard',
-    description: 'Interactive weather application providing accurate live forecasts and historical weather data.',
-    tech: ['Vue.js', 'Express', 'OpenWeather API'],
-    image: project3Img,
-  },
-  {
-    id: 4,
-    title: 'Rock Paper Scissors',
-    description: 'Android game app. Core Platform: Kotlin, Android Studio. UI: XML, Jetpack Compose, Material 3.',
-    tech: ['Android', 'Kotlin', 'XML', 'Jetpack Compose', 'Material 3'],
-    image: rockPaperScissorsImg,
-  },
-  {
-    id: 5,
-    title: 'Whack-a-Mole',
-    description: 'Android game app. Core Platform: Kotlin, Android Studio. UI: XML, Material 3. Architecture: ViewModel, LiveData. Animation: ObjectAnimator, Tween animations. Storage: SharedPreferences. Testing: JUnit, Espresso.',
-    tech: ['Android', 'Kotlin', 'XML', 'ViewModel', 'LiveData', 'Material 3'],
-    image: whackAMoleImg,
-    demo: 'https://whack-a-mole-android.vercel.app/',
-  },
-  {
-    id: 6,
-    title: 'Banking App',
-    description: 'Modern banking app. Next.js 14, TypeScript, Tailwind, Appwrite, Plaid, Dwolla, Sentry, React Hook Form, Zod.',
-    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Appwrite', 'Plaid', 'Dwolla'],
-    image: 'https://images.unsplash.com/photo-1556740749-887f6717d7e4?w=500&h=300&fit=crop',
+    id: 'banking',
+    title: 'Horizon Banking App',
+    kind: 'Web App',
+    description:
+      'Modern banking dashboard with account aggregation, secure transfers, and card management built with Next.js 14, TypeScript, Appwrite, Plaid, and Dwolla.',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Plaid'],
+    image: banking1Img,
     demo: 'https://horizon-bank-app-six.vercel.app/',
+    spanClass: 'lg:col-span-7',
+  },
+  {
+    id: 'ecommerce',
+    title: 'E-Commerce Platform',
+    kind: 'Web App',
+    description:
+      'Full-stack storefront with product discovery, cart flows, and a retro-inspired desktop shopping interface.',
+    stack: ['React', 'Node.js', 'MongoDB'],
+    image: desktopUIImg,
+    demo: 'https://retro-tech-mart-f63fav77j-harry-47a4.vercel.app/',
+    spanClass: 'lg:col-span-5',
+  },
+  {
+    id: 'tasks',
+    title: 'Task Management App',
+    kind: 'Web App',
+    description:
+      'Real-time collaborative task tracker with board workflows and Firebase synchronization.',
+    stack: ['React', 'Firebase', 'Tailwind CSS'],
+    image: taskManagerImg,
+    demo: 'https://task-manager-app-two-delta.vercel.app/',
+    spanClass: 'lg:col-span-5',
+  },
+  {
+    id: 'rps',
+    title: 'Rock Paper Scissors',
+    kind: 'Android App & Design System',
+    description:
+      'Native Kotlin Android game pairing Jetpack Compose, XML, and Material 3 with a documented mobile design system.',
+    stack: ['Android', 'Kotlin', 'Jetpack Compose', 'Material 3'],
+    image: rpsDesignSystemImg,
+    demo: '',
+    spanClass: 'lg:col-span-7',
   },
 ];
 
-const featuredCategories = [
+const CAPABILITIES = [
   {
-    id: 1,
-    title: 'UI Designs',
-    description: 'Thoughtful interfaces and user-centered experiences for web and mobile products.',
-    tags: ['Wireframes', 'Design Systems', 'User Flows'],
+    index: '01',
+    title: 'Frontend & Web Apps',
+    description:
+      'Fast, accessible React, Next.js, and TypeScript interfaces engineered for clarity across desktop and mobile screens.',
+    icon: Monitor,
   },
   {
-    id: 2,
-    title: 'Graphic Design',
-    description: 'Brand-focused visuals, social assets, and polished marketing creatives.',
-    tags: ['Brand Identity', 'Social Media', 'Print & Digital'],
+    index: '02',
+    title: 'UI/UX & Design Systems',
+    description:
+      'Wireframes, interactive prototypes, reusable component libraries, and cohesive visual identity systems.',
+    icon: PenTool,
+  },
+  {
+    index: '03',
+    title: 'Mobile & Full-Stack',
+    description:
+      'Native Kotlin Android apps alongside Node.js APIs, Firebase, MongoDB, and PostgreSQL integrations.',
+    icon: Smartphone,
   },
 ];
+
+const SOCIAL_LINKS = [
+  {
+    label: 'GitHub',
+    href: 'https://github.com/Harry3342',
+    icon: Github,
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/harry-rodgers-03b8b1222/',
+    icon: Linkedin,
+  },
+  {
+    label: 'Dribbble',
+    href: 'https://dribbble.com/harry_Owino',
+    icon: Dribbble,
+  },
+  {
+    label: 'Email',
+    href: 'mailto:harrynjoga@gmail.com',
+    icon: Mail,
+  },
+];
+
+const formatDate = (dateString) =>
+  new Date(dateString).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+
+const MediaImage = ({ src, alt, className = '', eager = false }) => {
+  const [failed, setFailed] = useState(false);
+
+  if (failed || !src) {
+    return (
+      <div
+        className={`flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-slate-100 to-sky-50 text-slate-600 dark:from-slate-800 dark:to-slate-900 dark:text-slate-300 ${className}`}
+      >
+        <Layers size={24} className="text-sky-600 dark:text-sky-400" />
+        <span className="px-4 text-center text-sm font-medium">{alt}</span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading={eager ? 'eager' : 'lazy'}
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+      className={className}
+    />
+  );
+};
 
 const Home = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  const nextSlide = () => {
-    setCurrentIndex((prevIndex) => 
-      prevIndex + 2 >= featuredProjects.length ? 0 : prevIndex + 2
-    );
-  };
-
-  const prevSlide = () => {
-    setCurrentIndex((prevIndex) => 
-      prevIndex - 2 < 0 ? Math.max(0, featuredProjects.length - 2) : prevIndex - 2
-    );
-  };
+  const latestPosts = [...blogData]
+    .sort((a, b) => new Date(b.date) - new Date(a.date))
+    .slice(0, 3);
 
   return (
     <div className="min-h-screen bg-transparent">
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="apple-section flex flex-col-reverse items-center justify-between gap-12 p-6 sm:p-8 lg:flex-row lg:p-12">
-          <div className="w-full lg:w-1/2">
-            <span className="apple-badge mb-6">Available for projects</span>
-            <h1 className="mb-6 text-5xl font-semibold tracking-[-0.06em] text-slate-900 dark:text-white md:text-6xl">
-              Hi, I&apos;m <span className="bg-gradient-to-r from-sky-500 to-blue-600 bg-clip-text text-transparent">Harry Owino Njoga</span>
-            </h1>
-            <p className="mb-8 max-w-xl text-lg leading-8 text-slate-600 dark:text-slate-300">
-              I&apos;m a full-stack developer passionate about creating beautiful and functional web applications.
-              Let&apos;s build something remarkable together.
-            </p>
-            <div className="mb-8 flex flex-col gap-4 sm:flex-row">
-              <Link
-                to="/contact"
-                className="apple-button-primary px-7 py-3.5 text-base"
+      <section className="mx-auto max-w-6xl px-4 pb-8 pt-14 sm:px-6 lg:px-8 lg:pt-20">
+        <div className="apple-section overflow-hidden px-6 py-8 sm:px-10 sm:py-12 lg:px-12 lg:py-14">
+          <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="flex flex-col justify-center lg:col-span-7">
+              <p className="text-sm font-medium text-sky-600 dark:text-sky-400">
+                Full-Stack Developer · UI/UX Designer
+              </p>
+
+              <h1
+                className="mt-3 text-4xl font-semibold tracking-[-0.055em] text-slate-900 dark:text-white sm:text-5xl lg:text-6xl"
+                style={{ textWrap: 'balance' }}
               >
-                Get in Touch <ArrowRight size={18} />
-              </Link>
-              <a
-                href="#projects"
-                className="apple-button-secondary px-7 py-3.5 text-base"
-              >
-                View Projects
-              </a>
+                Harry Owino Njoga
+              </h1>
+
+              <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+                I design and engineer fast, thoughtful web and mobile products—from clean interfaces and design systems to full-stack applications people enjoy using.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Link
+                  to="/projects"
+                  className="apple-button-primary px-6 py-3 text-sm whitespace-nowrap shrink-0"
+                >
+                  View Selected Work
+                  <ArrowRight size={16} />
+                </Link>
+                <Link
+                  to="/contact"
+                  className="apple-button-secondary px-6 py-3 text-sm whitespace-nowrap shrink-0"
+                >
+                  Get in Touch
+                </Link>
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center gap-5">
+                {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target={href.startsWith('http') ? '_blank' : undefined}
+                    rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition hover:text-sky-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500 dark:text-slate-300 dark:hover:text-sky-400 whitespace-nowrap shrink-0"
+                    aria-label={label}
+                  >
+                    <Icon size={16} aria-hidden="true" />
+                    <span>{label}</span>
+                  </a>
+                ))}
+              </div>
             </div>
-            <div className="flex gap-3">
-              <a href="https://github.com/Harry3342" target="_blank" rel="noopener noreferrer" className="social-link-button" aria-label="Visit GitHub profile">
-                <span className="social-link-button__icon"><Github size={22} /></span>
-                <span className="social-link-button__background" />
-              </a>
-              <a href="https://www.linkedin.com/in/harry-rodgers-03b8b1222/" target="_blank" rel="noopener noreferrer" className="social-link-button" aria-label="Visit LinkedIn profile">
-                <span className="social-link-button__icon"><Linkedin size={22} /></span>
-                <span className="social-link-button__background" />
-              </a>
-              <a href="https://dribbble.com/harry_Owino" target="_blank" rel="noopener noreferrer" className="social-link-button" aria-label="Visit Dribbble profile">
-                <span className="social-link-button__icon"><Dribbble size={22} /></span>
-                <span className="social-link-button__background" />
-              </a>
+
+            <div className="lg:col-span-5">
+              <div className="mx-auto h-80 w-full max-w-md overflow-hidden rounded-2xl bg-slate-100 sm:h-96 lg:h-full lg:min-h-[380px] lg:max-w-none dark:bg-slate-800">
+                <MediaImage
+                  src={profileImg}
+                  alt="Harry Owino Njoga"
+                  eager
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
             </div>
           </div>
 
-          <div className="w-full lg:w-1/2">
-            <div className="relative mx-auto w-full max-w-md">
-              <div className="absolute inset-6 rounded-[2rem] bg-gradient-to-br from-sky-300/50 via-blue-400/20 to-indigo-500/40 blur-2xl" />
-              <div className="apple-panel relative overflow-hidden rounded-[2rem] p-4">
-                <div className="mx-auto h-[420px] w-full overflow-hidden rounded-[1.6rem] bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 shadow-[0_30px_80px_rgba(59,130,246,0.35)]">
-                  <img
-                    src={profileImg}
-                    alt="Harry Owino Njoga"
-                    className="h-full w-full object-cover object-center opacity-95"
-                  />
-                </div>
+          <div className="mt-10 grid grid-cols-2 gap-6 border-t border-slate-200/80 pt-8 lg:grid-cols-4 dark:border-slate-700/70">
+            {HIGHLIGHTS.map((item) => (
+              <div key={item.label}>
+                <p className="text-2xl font-semibold tracking-[-0.03em] text-slate-900 tabular-nums dark:text-white sm:text-3xl">
+                  {item.value}
+                </p>
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 sm:text-sm">
+                  {item.label}
+                </p>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section id="projects" className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-        <div className="apple-section p-6 sm:p-8 lg:p-10">
-          <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <section id="projects" className="scroll-mt-24 mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="apple-section px-6 py-8 sm:px-10 sm:py-12">
+          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <span className="apple-badge mb-4">Showcase</span>
-              <h2 className="text-4xl font-semibold tracking-[-0.05em] text-slate-900 dark:text-white">Featured Projects</h2>
-              <p className="mt-3 text-slate-600 dark:text-slate-300">Selected work spanning product design, UX, and modern web experiences.</p>
+              <h2 className="text-3xl font-semibold tracking-[-0.045em] text-slate-900 dark:text-white sm:text-4xl">
+                Selected Work
+              </h2>
+              <p className="mt-2 max-w-xl text-sm text-slate-600 dark:text-slate-300 sm:text-base">
+                Recent web apps, native Android builds, and interface systems.
+              </p>
             </div>
 
-            <div className="hidden gap-3 md:flex">
-              <button
-                onClick={prevSlide}
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white/80 text-slate-800 shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-100"
-              >
-                <ChevronLeft size={20} />
-              </button>
-              <button
-                onClick={nextSlide}
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white/80 text-slate-800 shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-100"
-              >
-                <ChevronRight size={20} />
-              </button>
-            </div>
+            <Link
+              to="/projects"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-600 transition hover:text-sky-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:text-sky-400 dark:hover:text-sky-300 whitespace-nowrap shrink-0"
+            >
+              All Projects &amp; Design
+              <ArrowRight size={16} />
+            </Link>
           </div>
 
-          <div className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {featuredCategories.map((category) => (
-              <div
-                key={category.id}
-                className="apple-card p-6"
-              >
-                <div className="apple-badge mb-4">Featured Category</div>
-                <h3 className="mb-3 text-2xl font-semibold tracking-[-0.04em] text-slate-900 dark:text-white">
-                  {category.title}
-                </h3>
-                <p className="mb-5 text-slate-600 dark:text-slate-300">
-                  {category.description}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {category.tags.map((tag, index) => (
-                    <span
-                      key={index}
-                      className="apple-pill"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mb-10 grid grid-cols-1 gap-8 md:grid-cols-2">
-            {featuredProjects.slice(currentIndex, currentIndex + 2).map((project) => (
-              <div
+          <div className="grid gap-6 lg:grid-cols-12">
+            {SHOWCASE_PROJECTS.map((project) => (
+              <article
                 key={project.id}
-                className="apple-project-card flex h-full flex-col"
+                className={`group flex flex-col overflow-hidden rounded-2xl border border-slate-200/70 bg-white/65 transition duration-200 hover:-translate-y-0.5 hover:border-sky-300/70 hover:shadow-md dark:border-slate-700/60 dark:bg-slate-900/65 dark:hover:border-sky-500/40 ${project.spanClass}`}
               >
-                <div className="apple-card-image h-56 w-full">
-                  <img
+                <div className="aspect-[16/10] w-full overflow-hidden border-b border-slate-200/70 bg-slate-100 dark:border-slate-800 dark:bg-slate-800">
+                  <MediaImage
                     src={project.image}
                     alt={project.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
 
-                <div className="flex flex-grow flex-col p-6">
-                  <h3 className="mb-3 text-2xl font-semibold tracking-[-0.04em] text-slate-900 dark:text-white">
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="text-xs font-medium text-sky-600 dark:text-sky-400">
+                    {project.kind}
+                  </p>
+
+                  <h3 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-slate-900 dark:text-white">
                     {project.title}
                   </h3>
-                  <p className="mb-6 flex-grow text-slate-600 dark:text-slate-300">
+
+                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     {project.description}
                   </p>
 
-                  <div className="mt-auto flex flex-wrap gap-2">
-                    {project.tech.map((tech, index) => (
-                      <span
-                        key={index}
-                        className="apple-pill"
+                  <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
+                    {project.stack.join(' · ')}
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-slate-200/70 pt-4 dark:border-slate-800">
+                    {project.demo && (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-600 transition hover:text-sky-500 dark:text-sky-400 dark:hover:text-sky-300 whitespace-nowrap shrink-0"
                       >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-5 inline-flex items-center justify-center rounded-full bg-sky-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-500"
+                        <ExternalLink size={15} />
+                        Live Demo
+                      </a>
+                    )}
+                    <Link
+                      to="/projects"
+                      className="inline-flex items-center gap-1 text-sm font-medium text-slate-700 transition hover:text-slate-900 dark:text-slate-300 dark:hover:text-white whitespace-nowrap shrink-0"
                     >
-                      Live Demo
-                    </a>
-                  )}
+                      View Case Study
+                      <ArrowUpRight size={15} />
+                    </Link>
+                  </div>
                 </div>
-              </div>
+              </article>
             ))}
-          </div>
-
-          <div className="mb-4 flex justify-center gap-3 md:hidden">
-            <button
-              onClick={prevSlide}
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white/80 text-slate-800 shadow-sm dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-100"
-            >
-              <ChevronLeft size={20} />
-            </button>
-            <button
-              onClick={nextSlide}
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white/80 text-slate-800 shadow-sm dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-100"
-            >
-              <ChevronRight size={20} />
-            </button>
-          </div>
-
-          <div className="flex justify-center md:justify-start">
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-2 text-base font-semibold text-sky-600 hover:text-sky-500 dark:text-sky-400 dark:hover:text-sky-300"
-            >
-              View All Projects <ArrowRight size={18} />
-            </Link>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="apple-section bg-gradient-to-br from-sky-500/90 to-blue-700/90 p-8 text-center shadow-[0_30px_80px_rgba(59,130,246,0.35)] lg:p-12">
-          <h2 className="mb-4 text-4xl font-semibold tracking-[-0.05em] text-slate-900 dark:text-white">
-            Ready to work together?
-          </h2>
-          <p className="mx-auto mb-8 max-w-2xl text-lg text-slate-700 dark:text-slate-200">
-            Let&apos;s discuss your next idea and build a product experience people genuinely enjoy using.
-          </p>
-          <Link
-            to="/contact"
-            className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-base font-semibold hover:bg-slate-50"
-            style={{ color: '#1d4ed8' }}
+      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="apple-section px-6 py-8 sm:px-10 sm:py-12">
+          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-3xl font-semibold tracking-[-0.045em] text-slate-900 dark:text-white sm:text-4xl">
+                What I Do
+              </h2>
+              <p className="mt-2 max-w-xl text-sm text-slate-600 dark:text-slate-300 sm:text-base">
+                Bridging interface craft and dependable full-stack engineering.
+              </p>
+            </div>
+
+            <Link
+              to="/about"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-600 transition hover:text-sky-500 dark:text-sky-400 dark:hover:text-sky-300 whitespace-nowrap shrink-0"
+            >
+              Skills &amp; Experience
+              <ArrowRight size={16} />
+            </Link>
+          </div>
+
+          <div className="grid gap-10 md:grid-cols-3 md:gap-8">
+            {CAPABILITIES.map(({ index, title, description, icon: Icon }) => (
+              <div
+                key={title}
+                className="border-t border-slate-200/80 pt-6 dark:border-slate-700/70"
+              >
+                <div className="flex items-center justify-between text-xs font-medium tabular-nums">
+                  <span className="text-sky-600 dark:text-sky-400">{index}</span>
+                  <Icon size={18} className="text-slate-500 dark:text-slate-400" aria-hidden="true" />
+                </div>
+                <h3 className="mt-4 text-xl font-semibold tracking-[-0.03em] text-slate-900 dark:text-white">
+                  {title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  {description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="apple-section px-6 py-8 sm:px-10 sm:py-12">
+          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-3xl font-semibold tracking-[-0.045em] text-slate-900 dark:text-white sm:text-4xl">
+                Latest Writing
+              </h2>
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 sm:text-base">
+                Notes and tutorials on React, CSS architecture, and performance.
+              </p>
+            </div>
+
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-600 transition hover:text-sky-500 dark:text-sky-400 dark:hover:text-sky-300 whitespace-nowrap shrink-0"
+            >
+              Read All Articles
+              <ArrowRight size={16} />
+            </Link>
+          </div>
+
+          <div className="divide-y divide-slate-200/80 dark:divide-slate-700/60">
+            {latestPosts.map((post) => {
+              const rowClass =
+                'group flex flex-col justify-between gap-3 py-5 transition sm:flex-row sm:items-center sm:gap-6';
+
+              const inner = (
+                <>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                      <span className="font-medium text-sky-600 dark:text-sky-400">{post.category}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{formatDate(post.date)}</span>
+                    </div>
+                    <h3 className="mt-1.5 text-lg font-semibold tracking-[-0.025em] text-slate-900 transition group-hover:text-sky-600 dark:text-white dark:group-hover:text-sky-400 sm:text-xl">
+                      {post.title}
+                    </h3>
+                  </div>
+
+                  <span className="inline-flex items-center gap-1 text-sm font-medium text-slate-600 transition group-hover:translate-x-0.5 group-hover:text-sky-600 dark:text-slate-300 dark:group-hover:text-sky-400 whitespace-nowrap shrink-0">
+                    {post.url ? 'Substack' : 'Read Note'}
+                    <ArrowUpRight size={16} />
+                  </span>
+                </>
+              );
+
+              return post.url ? (
+                <a
+                  key={post.id}
+                  href={post.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={rowClass}
+                >
+                  {inner}
+                </a>
+              ) : (
+                <Link key={post.id} to="/blog" className={rowClass}>
+                  {inner}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:px-8">
+        <div className="rounded-[2rem] border border-slate-800/80 bg-slate-900 px-6 py-12 text-center shadow-xl sm:px-10 sm:py-16 dark:border-slate-700/70 dark:bg-slate-900/95">
+          <h2
+            className="mx-auto max-w-2xl text-3xl font-semibold tracking-[-0.045em] text-white sm:text-4xl lg:text-5xl"
+            style={{ textWrap: 'balance' }}
           >
-            Contact Me
-          </Link>
+            Have a project in mind? Let&apos;s build it.
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            Available for web apps, mobile interfaces, design systems, and product collaborations.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 whitespace-nowrap shrink-0"
+            >
+              Contact Me
+              <ArrowRight size={16} />
+            </Link>
+            <a
+              href="mailto:harrynjoga@gmail.com"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-600 px-7 py-3 text-sm font-semibold text-white transition hover:border-slate-400 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 whitespace-nowrap shrink-0"
+            >
+              <Mail size={16} />
+              harrynjoga@gmail.com
+            </a>
+          </div>
         </div>
       </section>
     </div>
